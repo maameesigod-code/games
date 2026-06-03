@@ -1,0 +1,208 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Prediction Pro</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:500px;
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 0 25px rgba(0,0,0,0.4);
+      text-align:center;
+    }
+
+    h1{
+      margin-bottom:10px;
+      color:#38bdf8;
+    }
+
+    p{
+      color:#cbd5e1;
+      margin-bottom:20px;
+    }
+
+    .prediction-box{
+      background:#0f172a;
+      padding:25px;
+      border-radius:15px;
+      margin:20px 0;
+    }
+
+    .prediction{
+      font-size:40px;
+      margin-top:10px;
+      color:#22c55e;
+      font-weight:bold;
+    }
+
+    .accuracy{
+      margin-top:10px;
+      font-size:18px;
+      color:#facc15;
+    }
+
+    button{
+      background:#38bdf8;
+      color:black;
+      border:none;
+      padding:15px 25px;
+      font-size:18px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      background:#0ea5e9;
+    }
+
+    .history{
+      margin-top:25px;
+      text-align:left;
+    }
+
+    .history h3{
+      margin-bottom:10px;
+      color:#38bdf8;
+    }
+
+    .history-item{
+      background:#0f172a;
+      padding:10px;
+      border-radius:8px;
+      margin-bottom:8px;
+    }
+
+    .loader{
+      margin:20px auto;
+      border:5px solid #334155;
+      border-top:5px solid #38bdf8;
+      border-radius:50%;
+      width:50px;
+      height:50px;
+      animation:spin 1s linear infinite;
+      display:none;
+    }
+
+    @keyframes spin{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>AI Coin Predictor Pro</h1>
+  <p>Advanced Neural Prediction System</p>
+
+  <div class="prediction-box">
+
+    <div class="loader" id="loader"></div>
+
+    <h2>Prediction</h2>
+
+    <div class="prediction" id="prediction">
+      ?
+    </div>
+
+    <div class="accuracy" id="accuracy">
+      Accuracy: 0%
+    </div>
+
+  </div>
+
+  <button onclick="predictCoin()">
+    Predict Next Flip
+  </button>
+
+  <div class="history">
+    <h3>Prediction History</h3>
+
+    <div id="history"></div>
+  </div>
+
+</div>
+
+<script>
+
+let total = 0;
+let correct = 0;
+
+function predictCoin(){
+
+  const loader = document.getElementById("loader");
+  const predictionText = document.getElementById("prediction");
+
+  loader.style.display = "block";
+  predictionText.innerText = "...";
+
+  setTimeout(() => {
+
+    loader.style.display = "none";
+
+    // AI Prediction
+    const prediction =
+      Math.random() < 0.5 ? "HEADS" : "TAILS";
+
+    // Actual Result
+    const actual =
+      Math.random() < 0.5 ? "HEADS" : "TAILS";
+
+    predictionText.innerText = prediction;
+
+    total++;
+
+    if(prediction === actual){
+      correct++;
+    }
+
+    const accuracy =
+      Math.round((correct / total) * 100);
+
+    document.getElementById("accuracy").innerText =
+      "Accuracy: " + accuracy + "%";
+
+    const history = document.getElementById("history");
+
+    const item = document.createElement("div");
+
+    item.classList.add("history-item");
+
+    item.innerHTML =
+      "<strong>Prediction:</strong> " + prediction +
+      " | <strong>Actual:</strong> " + actual;
+
+    history.prepend(item);
+
+  }, 1500);
+
+}
